@@ -113,6 +113,7 @@ if (glfwInit() != GL_TRUE) {
 
 Now that GLFW is initialized we can start creating a window.  
 In GLFW this is done by calling `glfwCreateWindow(width, height, title, monitor, share)`, in this guide we will ignore `monitor` and `share` for now.  
+You can also set some window hints, like `GLFW_RESIZABLE` or `GLFW_VISIBLE`, but at this part of the tutorial we will just go with the default window hints.  
 If the creation fails this method just returns `NULL` which is 0 in LWJGL, but you can make a static import of the `MemoryUtil` to just write `NULL`, so you don't have to bother if the value get changed sometime. But normally the method won't fail and returns a handle for the window.
 
 ```java
