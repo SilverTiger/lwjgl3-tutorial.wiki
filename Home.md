@@ -6,3 +6,4 @@ _Note that LWJGL3 is currently a work in progress, so the source code might chan
 new or changed functions._
 
 * [Introduction](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Introduction)
+* Game Loops (coming soon...)
