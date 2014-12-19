@@ -28,7 +28,8 @@ Now you can create a new project to test your setup. The following steps have to
 3. Of course select your LWJGL3 library
 4. Now right-click your project and click on **Properties**
 5. Go to the **Run** category
-6. Click into **VM Options** and type `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native/<os>/<arch>"` where `<os>` is either `windows`, `linux` or `macosx` and `<arch>` is either `x86` or `x64`, depending on your system.
+6. Click into **VM Options** and type `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native/<os>/<arch>"` where `<os>` is either `windows`, `linux` or `macosx` and `<arch>` is either `x86` or `x64`, depending on your system.  
+_Note that you could also just use `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native` and LWJGL3 will choose the right path for you._
 
 #### Eclipse
 The following steps have to be done for each project.
@@ -45,7 +46,8 @@ The following steps have to be done for each project.
 11. Click on **Browse...** next to **Archive path**, go to your folder where you extracted `lwjgl.zip` and into the `doc` folder and select `javadoc.zip`
 12. Now in your main menu select **Run** -> **Run Configurations...**
 13. Select the **Arguments** tab
-14. Click into **VM arguments** and type `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native/<os>/<arch>"` where `<os>` is either `windows`, `linux` or `macosx` and `<arch>` is either `x86` or `x64`, depending on your system.
+14. Click into **VM arguments** and type `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native/<os>/<arch>"` where `<os>` is either `windows`, `linux` or `macosx` and `<arch>` is either `x86` or `x64`, depending on your system.  
+_Note that you could also just use `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native` and LWJGL3 will choose the right path for you._
 
 #### IntelliJ
 The following steps have to be done for each project.
@@ -62,7 +64,8 @@ The following steps have to be done for each project.
 6. Now in your main menu select **Run** -> **Edit Configurations**
 7. Click on the green **+** and select **Application**
 8. Click into **Main class** and type the path to your main class
-9. Click into **VM options** and type `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native/<os>/<arch>"` where `<os>` is either `windows`, `linux` or `macosx` and `<arch>` is either `x86` or `x64`, depending on your system.
+9. Click into **VM options** and type `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native/<os>/<arch>"` where `<os>` is either `windows`, `linux` or `macosx` and `<arch>` is either `x86` or `x64`, depending on your system.  
+_Note that you could also just use `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native` and LWJGL3 will choose the right path for you._
 
 #### Test your setup
 After setting up your IDE just copy and paste this code, then run it. If it runs successfully then your setup is complete.  
