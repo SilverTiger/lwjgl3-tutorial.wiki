@@ -11,3 +11,4 @@ change due to new or changed functions._
 * [Introduction](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Introduction)
   * [Setup](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Setup)
 * Game Loops (coming soon...)
+  * Timer & FPS/UPS calculation (coming soon...)
