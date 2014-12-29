@@ -11,5 +11,6 @@ change due to new or changed functions._
 
 * [Introduction](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Introduction)
   * [Setup](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Setup)
-* Game Loops (coming soon...)
-  * Timer & FPS/UPS calculation (coming soon...)
+* [Game loops](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Game-loops)
+  * [Timing and FPS/UPS calculation](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Timing)
+* [Rendering with Shaders (coming soon...)](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Rendering)

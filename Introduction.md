@@ -132,8 +132,10 @@ This is everything you should know for a quick start into LWJGL3, if something i
 
 ## Next Steps
 
-In the next tutorial we will take a look into game loops, which are the core of every game.  
+In the next tutorial we will take a look into [game loops](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Game-loops), which are the core of every game.  
 Until then enjoy testing LWJGL3 out!
+
+----------
 
 ## Source Code
 

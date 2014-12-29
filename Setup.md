@@ -52,7 +52,7 @@ The following steps have to be done for each project.
 14. Click into **VM arguments** and type `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native/<os>/<arch>"` where `<os>` is either `windows`, `linux` or `macosx` and `<arch>` is either `x86` or `x64`, depending on your system.  
 _Note that you could also just use `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native` and LWJGL3 will choose the right path for you._
 
-#### IntelliJ
+#### IntelliJ IDEA
 
 The following steps have to be done for each project.
 
