@@ -1,22 +1,25 @@
 This small guide is just to show you how to setup LWJGL3.
 
 ### Downloading LWJGL3
+
 1. The very first step is of course downloading the library, you can get it [here](http://www.lwjgl.org/download).  
 _Currently there is no release version, so get the stable or the nightly version._
 2. After that just extract the `lwjgl.zip` file to any location you want it to be.
 3. You should now have the folders `doc`, `jar` and `native` and a file `src.zip`.
 
 ### Setting up your favorite IDE
+
 Now that you have downloaded the library start up your IDE. 
 
 #### NetBeans
+
 You have to do the following steps just once.
 
 1. Go to **Tools** -> **Libraries**
 2. Click on **New Library**
 3. Type any name for the library like LWJGL3
 4. Select the newly made library
-5. At the **Classpath** tab click on **Add JAR/Folder...** and go into the folder where you extracted the `lwjgl.zip` and go into the `jar` folder and select `lwjgl.jar` and `disruptor.jar`
+5. At the **Classpath** tab click on **Add JAR/Folder...** and go into the folder where you extracted the `lwjgl.zip` and go into the `jar` folder and select `lwjgl.jar`
 6. At the **Source** tab click on **Add JAR/Folder...** and go into the folder where you extracted the `lwjgl.zip` and select `src.zip`
 7. At the **Javadoc** tab click on **Add ZIP/Folder...** and go once again in the folder where you extracted `lwjgl.zip` and go into the `doc` folder and select `javadoc.zip`
 
@@ -31,13 +34,14 @@ Now you can create a new project to test your setup. The following steps have to
 _Note that you could also just use `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native` and LWJGL3 will choose the right path for you._
 
 #### Eclipse
+
 The following steps have to be done for each project.
 
 1. Create a new project via **File** -> **New** -> **Java Project**
 2. Right-click your project and select **Properties**
 3. Go into the **Java Build Path** category
 4. Select the **Libraries** tab
-5. Click on **Add External Jars...**, then go to your folder where you extracted `lwjgl.zip` and go in the `jar` folder and select `lwjgl.jar` and `disruptor.jar`
+5. Click on **Add External Jars...**, then go to your folder where you extracted `lwjgl.zip` and go in the `jar` folder and select `lwjgl.jar`
 7. Expand **lwjgl.jar**
 8. Select **Source attachment** and click on **Edit...**
 9. Click on **External File...* and go to your folder where you extracted `lwjgl.zip` and select `src.zip`
@@ -49,6 +53,7 @@ The following steps have to be done for each project.
 _Note that you could also just use `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native` and LWJGL3 will choose the right path for you._
 
 #### IntelliJ
+
 The following steps have to be done for each project.
 
 1. Create a new Java project via **File** -> **New Project**
@@ -56,7 +61,7 @@ The following steps have to be done for each project.
 3. Select the **Modules** category
 4. Select the **Dependencies** tab
 5. Click on the green **+** -> **Library...** -> **Java** and choose your LWJGL3 global library, if you haven't made that before do the following steps
-   1. Click on the green **+** -> **Library...** -> **Java**, then go to your folder where you extracted `lwjgl.zip` and go in the `jar` folder and select `lwjgl.jar` and `disruptor.jar`
+   1. Click on the green **+** -> **Library...** -> **Java**, then go to your folder where you extracted `lwjgl.zip` and go in the `jar` folder and select `lwjgl.jar`
    2. Click on the green **+**, then go to your folder where you extracted `lwjgl.zip` and select `src.zip`
    3. Click on the green **+**, then go again to the folder where you extracted `lwjgl.zip` and go into the `doc` folder and select `javadoc.zip`
    4. Set the Level to **Global Library** so you can add the library in a new project faster
@@ -67,10 +72,11 @@ The following steps have to be done for each project.
 _Note that you could also just use `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native` and LWJGL3 will choose the right path for you._
 
 #### Test your setup
+
 After setting up your IDE just copy and paste this code, then run it. If it runs successfully then your setup is complete.  
 If you get `Exception in thread "main" java.lang.UnsatisfiedLinkError: Failed to load the native library: lwjgl` you have not set the `org.lwjgl.librarypath` correctly. This is the most important part when setting up your project, so make sure you have set the native path according to your system.
 
-```java
+``` java
 package test.setup;
 
 import org.lwjgl.Sys;
