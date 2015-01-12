@@ -89,4 +89,4 @@ public void update() {
 
 ## Source code
 
-* [Timer.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/Timer.java)
+* [Timer.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/core/Timer.java)

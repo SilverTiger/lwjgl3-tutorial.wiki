@@ -193,9 +193,9 @@ In the next tutorial we will take a look into [rendering with shaders](https://g
 
 ## Source code
 
-* [Game.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/Game.java)
-* [VariableTimestepGame.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/VariableTimestepGame.java)
-* [FixedTimestepGame.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/FixedTimestepGame.java)
+* [Game.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/core/Game.java)
+* [VariableTimestepGame.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/core/VariableTimestepGame.java)
+* [FixedTimestepGame.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/core/FixedTimestepGame.java)
 
 ## References
 
