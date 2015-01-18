@@ -161,7 +161,7 @@ In the end the fixed timestep loop looks like this:
 public void gameLoop() {
     float delta;
     float accumulator = 0f;
-    float interval = 1f / 30f;
+    float interval = 1f / targetUPS;
     float alpha;
 
     while (running) {
@@ -171,7 +171,7 @@ public void gameLoop() {
         input();
 
         while (accumulator >= interval) {
-            update(interval);
+            update();
             accumulator -= interval;
         }
 
@@ -183,7 +183,18 @@ public void gameLoop() {
 }
 ```
 
-One note about the update method: Adding the interval is optional if you won't change it during development.
+One note about the update method: Adding the interval to your update method is optional if you won't change it during development.  
+For this tutorial `update()` will call `update(delta)` and `render()` will call `render(alpha)`, so it doesn't matter which timestep you want to use.
+
+``` java
+public void update() {
+    update(1f / targetUPS);
+}
+
+public void render() {
+    render(1f);
+}
+```
 
 ## Next steps
 
