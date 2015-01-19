@@ -53,7 +53,7 @@ vertices.put(0f).put(0.6f).put(0f).put(0f).put(0f).put(1f);
 vertices.flip();
 ```
 
-**Do not forget to do `vertices.flip()`! This is important, because when passing the buffer without flipping will crash your JVM because of a `EXCEPTION_ACCESS_VIOLATION`.**
+**Do not forget to do `vertices.flip()`! This is important, because passing the buffer without flipping will crash your JVM because of a `EXCEPTION_ACCESS_VIOLATION`.**
 
 After creating the buffer you can upload it to your GPU, but before that we need to create and bind a VBO.
 
