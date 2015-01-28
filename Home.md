@@ -14,5 +14,6 @@ change due to new or changed functions._
 * [Game loops](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Game-loops)
   * [Timing and FPS/UPS calculation](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Timing)
 * [Rendering with Shaders](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Rendering)
-* [Using Textures (coming soon...)](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Textures)
-  * [Rendering fonts (coming soon...)](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Fonts)
+* [Using Textures](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Textures)
+  * [Rendering fonts](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Fonts)
+* [Batch rendering (coming soon...)](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Batching)

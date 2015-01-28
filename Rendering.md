@@ -43,7 +43,8 @@ _You can find these two function in the `GL30` class of LWJGL3, so don't use thi
 ## Vertex Buffer Objects
 
 In the old fixed function pipeline you just passed your vertices in every rendering call between `glBegin(target)` and `glEnd()`, but the modern way is to put them into a Vertex Buffer Object (VBO).  
-The VBO is used to store all your vertex data on your GPU. With LWJGL you have to create a `Buffer` to pass your vertices to the GPU. In our simple example we will take the triangle from the [Introduction tutorial](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Introduction). For creating the buffer we use LWJGLs `BufferUtil` to create an appropriate `FloatBuffer`.
+The VBO is used to store all your vertex data on your GPU. With LWJGL you have to create a `Buffer` to pass your vertices to the GPU. In our simple example we will take the triangle from the [Introduction tutorial](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Introduction). For creating the buffer we use LWJGLs `BufferUtil` to create an appropriate `FloatBuffer`.  
+_Note that by convention the vertices are ordered counter-clockwise._
 
 ``` java
 FloatBuffer vertices = BufferUtils.createFloatBuffer(3 * 6);
@@ -378,6 +379,8 @@ glDeleteProgram(shaderProgram);
 
 In the next part we will see [how to use a texture](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Textures). Until then have fun with trying out shader programming!
 
+----------
+
 ## Source
 
 * [VertexArrayObject.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/graphic/VertexArrayObject.java)
@@ -397,6 +400,9 @@ In the next part we will see [how to use a texture](https://github.com/SilverTig
 ## Appendix
 
 ### GLSL version table
+
+In the first line of the shader code you should specify the version you want to use via `#version <version> <profile>`. The `<version>` can be anything your OpenGL version allows. The `<profile>` is available only for OpenGL version > 3.2, and it could be `core` for forward compatibility (e.g. don't allow deprecated syntax) or `compatibility` for backwards compatibility. Writing no `<profile>` info defaults it to `core`.
+
 | OpenGL | GLSL   |
 | :----: | :----: |
 | 2.0    | 1.10   |
