@@ -1,4 +1,4 @@
-This tutorial shows you how to draw fonts in OpenGL, for this we will use the AWT Font class for loading a TrueType font and finally render it dynamically. For this tutorial it is good if you have already read [the texture tutorial](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Textures).
+This tutorial shows you how to draw fonts in OpenGL, for this we will use the AWT Font class for loading a TrueType font and finally render it dynamically. For this tutorial it is good if you have already read [[the texture tutorial|Textures]].
 
 ## Text rendering in OpenGL
 
@@ -19,8 +19,7 @@ Creating a texture atlas with every glyph contains a few steps, first you have t
 
 ### Loading a TrueType font
 
-In Java loading a font is pretty straight forward with `java.awt.Font` you can do it either by loading a font file with an `InputStream` or by simply calling the constructor with the name of a font family.  
-_If you are on a MAC OS X you may need to add `-Djava.awt.headless=true` as JVM argument to get access to the AWT classes._
+In Java loading a font is pretty straight forward with `java.awt.Font` you can do it either by loading a font file with an `InputStream` or by simply calling the constructor with the name of a font family.
 
 ``` java
 java.awt.Font font = new java.awt.Font(MONOSPACED, PLAIN, 16);
@@ -195,14 +194,14 @@ for (int i = 0; i < text.length(); i++) {
 renderer.end();
 ```
 
-For now you should just know that this is actually done with batch rendering, but we will look at this in the [next tutorial](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Batching).
+For now you should just know that this is actually done with batch rendering, but we will look at this in the [[next tutorial|Batching]].
 
 ----------
 
 ## Source
 
-* [Glyph.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/text/Glyph.java)
-* [Font.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/text/Font.java)
+* [Glyph.java](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/text/Glyph.java)
+* [Font.java](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/text/Font.java)
 
 ## References
 

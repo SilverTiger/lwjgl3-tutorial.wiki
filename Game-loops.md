@@ -47,7 +47,7 @@ public void gameLoop() {
 
 In this example we have a fixed sleep time of 16 milliseconds, so the game will update 62,5 times per second.  
 That's better than no sleep time, but you want to have a variable sleep time to get constant FPS.  
-To do this we should take a look into [time calculations](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Timing).
+To do this we should take a look into [[time calculations|Timing]].
 
 With timing calculations we have two options for creating a game loop:
 
@@ -198,15 +198,15 @@ public void render() {
 
 ## Next steps
 
-In the next tutorial we will take a look into [rendering with shaders](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Rendering).
+In the next tutorial we will take a look into [[rendering with shaders|Rendering]].
 
 ----------
 
 ## Source code
 
-* [Game.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/core/Game.java)
-* [VariableTimestepGame.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/core/VariableTimestepGame.java)
-* [FixedTimestepGame.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/core/FixedTimestepGame.java)
+* [Game.java](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/core/Game.java)
+* [VariableTimestepGame.java](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/core/VariableTimestepGame.java)
+* [FixedTimestepGame.java](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/core/FixedTimestepGame.java)
 
 ## References
 

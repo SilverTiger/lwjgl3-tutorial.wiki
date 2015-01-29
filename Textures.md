@@ -317,19 +317,19 @@ Now that we use a EBO we won't use `glDrawArrays(type, first, count)` to render 
 glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 ```
 
-At this point you should be able to create some nice scenes with textures and colors, for example you could do [text rendering](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Fonts) with textures!
+At this point you should be able to create some nice scenes with textures and colors, for example you could do [[text rendering|Fonts]] with textures!
 
 ## Next Steps
 
-That's it for this part, next time we will see [how to use batch rendering](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Batching) to get away from static scenes.
+That's it for this part, next time we will see [[how to use batch rendering|Batching]] to get away from static scenes.
 
 ----------
 
 ## Source
 
-* [Texture.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/graphic/Texture.java)
-* [TextureState.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/state/TextureState.java)
-* [LegacyTextureState.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/state/LegacyTextureState.java)
+* [Texture.java](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/graphic/Texture.java)
+* [TextureState.java](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/state/TextureState.java)
+* [LegacyTextureState.java](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/state/LegacyTextureState.java)
 
 ## References
 

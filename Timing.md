@@ -1,4 +1,4 @@
-This is a sub-part of the [game loop tutorial](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Game-loops), where we look into Time calculations.
+This is a sub-part of the [[game loop tutorial|Game-loops]], where we look into Time calculations.
 
 ## Getting the system time
 
@@ -89,4 +89,4 @@ public void update() {
 
 ## Source code
 
-* [Timer.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/core/Timer.java)
+* [Timer.java](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/core/Timer.java)

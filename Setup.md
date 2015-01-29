@@ -74,7 +74,9 @@ _Note that you could also set it programmatically with `System.setProperty("org.
 #### Test your setup
 
 After setting up your IDE just copy and paste this code, then run it. If it runs successfully then your setup is complete.  
-_On Mac OS X you may need to add `-XstartOnFirstThread` as JVM argument to start the application._  
+_On Mac OS X you may need to add `-XstartOnFirstThread` as JVM argument to start the application.  
+You may also need to add `-Djava.awt.headless=true` as JVM argument to get access to the AWT classes._
+
 If you get `Exception in thread "main" java.lang.UnsatisfiedLinkError: Failed to load the native library: lwjgl` you have not set the `org.lwjgl.librarypath` correctly. This is the most important part when setting up your project, so make sure you have set the native path to the right folder.
 
 ``` java
@@ -90,4 +92,4 @@ public class TestSetup {
 }
 ```
 
-After setting up the library and your IDE it is time to [get started](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Introduction).
+After setting up the library and your IDE it is time to [[get started|Introduction]].

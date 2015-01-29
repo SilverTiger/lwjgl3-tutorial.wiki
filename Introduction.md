@@ -4,7 +4,7 @@ This is a simple quick starting guide for the new version of the [Lightweight Ja
 
 The Lightweight Java Game Library is an open source library that provides you with bindings to OpenGL, OpenCL and OpenAL. It is mostly a wrapper for high-performant computer graphics programming with Java.
 
-For a guide how to set the library up you can take a look [here](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Setup).
+For a guide how to set the library up you can take a look [[here|Setup]].
 
 ## Getting started
 
@@ -132,14 +132,14 @@ This is everything you should know for a quick start into LWJGL3, if something i
 
 ## Next Steps
 
-In the next tutorial we will take a look into [game loops](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Game-loops), which are the core of every game.  
+In the next tutorial we will take a look into [[game loops|Game-loops]], which are the core of every game.  
 Until then enjoy testing LWJGL3 out!
 
 ----------
 
 ## Source Code
 
-* [Introduction.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/Introduction.java)
+* [Introduction.java](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/Introduction.java)
 
 ## References
 

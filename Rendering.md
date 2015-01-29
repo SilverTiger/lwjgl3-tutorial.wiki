@@ -43,7 +43,7 @@ _You can find these two function in the `GL30` class of LWJGL3, so don't use thi
 ## Vertex Buffer Objects
 
 In the old fixed function pipeline you just passed your vertices in every rendering call between `glBegin(target)` and `glEnd()`, but the modern way is to put them into a Vertex Buffer Object (VBO).  
-The VBO is used to store all your vertex data on your GPU. With LWJGL you have to create a `Buffer` to pass your vertices to the GPU. In our simple example we will take the triangle from the [Introduction tutorial](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Introduction). For creating the buffer we use LWJGLs `BufferUtil` to create an appropriate `FloatBuffer`.  
+The VBO is used to store all your vertex data on your GPU. With LWJGL you have to create a `Buffer` to pass your vertices to the GPU. In our simple example we will take the triangle from the [[Introduction tutorial|Introduction]]. For creating the buffer we use LWJGLs `BufferUtil` to create an appropriate `FloatBuffer`.  
 _Note that by convention the vertices are ordered counter-clockwise._
 
 ``` java
@@ -273,7 +273,7 @@ The parameter of the `glUniformMatrix4(location, transpose, values)` are pretty 
 If `transpose` is set to true the matrix will get transposed before it gets used.  
 Like usual the `values` get provided by putting them into a `Buffer`.
 
-For calculating a orthographic matrix you could take a look at [`glOrtho(left, right, bottom, top, near, far)`](https://www.opengl.org/sdk/docs/man2/xhtml/glOrtho.xml), where it is described how to calculate it, but in the source code that calculation is already provided.  
+For calculating a orthographic matrix you could take a look at [`glOrtho(left, right, bottom, top, near, far)`](http://docs.gl/gl3/glOrtho), where it is described how to calculate it, but in the source code that calculation is already provided.  
 When writing it yourself you should note, that when you put the values inside a `FloatBuffer` you should know that in OpenGL the matrices are column-major.
 
 Now is a good time to explain model, view and projection matrices.  
@@ -297,9 +297,9 @@ Since we want to draw all vertices we set `start` to 0, and we have three vertic
 
 ### Interpolating with alpha value
 
-But that static triangle is boring, so let's rotate it like in the introduction! You remember `update(float delta)` and `render(float alpha)` from the [game loop tutorial](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Game-loops)? Now it is the time to use them.
+But that static triangle is boring, so let's rotate it like in the introduction! You remember `update(float delta)` and `render(float alpha)` from the [[game loop tutorial|Game-loops]]? Now it is the time to use them.
 
-For rotating the triangle we need to set our model matrix to a rotation matrix, the source code provides this function already, if you want to implement it yourself you can take a look at [`glRotate(angle, x, y, z)`](https://www.opengl.org/sdk/docs/man2/xhtml/glRotate.xml).
+For rotating the triangle we need to set our model matrix to a rotation matrix, the source code provides this function already, if you want to implement it yourself you can take a look at [`glRotate(angle, x, y, z)`](http://docs.gl/gl3/glRotate).
 
 Beside the rotation matrix we also need the current angle and what angle it should be rotate per second. In the example code the triangle rotates by 50 degrees per second.
 
@@ -377,19 +377,19 @@ glDeleteProgram(shaderProgram);
 
 ## Next steps
 
-In the next part we will see [how to use a texture](https://github.com/SilverTiger/lwjgl3-tutorial/wiki/Textures). Until then have fun with trying out shader programming!
+In the next part we will see [[how to use a texture|Textures]]. Until then have fun with trying out shader programming!
 
 ----------
 
 ## Source
 
-* [VertexArrayObject.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/graphic/VertexArrayObject.java)
-* [VertexBufferObject.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/graphic/VertexBufferObject.java)
-* [Shader.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/graphic/Shader.java)
-* [ShaderProgram.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/graphic/ShaderProgram.java)
-* [ExampleState.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/state/ExampleState.java)
-* [LegacyExampleState.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/state/LegacyExampleState.java)
-* [Matrix4f.java](https://github.com/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/math/Matrix4f.java)
+* [VertexArrayObject.java](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/graphic/VertexArrayObject.java)
+* [VertexBufferObject.java](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/graphic/VertexBufferObject.java)
+* [Shader.java](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/graphic/Shader.java)
+* [ShaderProgram.java](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/graphic/ShaderProgram.java)
+* [ExampleState.java](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/state/ExampleState.java)
+* [LegacyExampleState.java](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/state/LegacyExampleState.java)
+* [Matrix4f.java](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/math/Matrix4f.java)
 
 ## References
 
