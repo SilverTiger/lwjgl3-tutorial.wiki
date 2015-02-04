@@ -174,6 +174,7 @@ if(textHeight > fontHeight) {
 Now to the tricky part, after determining the coordinates we start the rendering process, then we simply go over each char and draw it with the help of the stored `Glyph`.
 
 ``` java
+texture.bind();
 renderer.begin();
 for (int i = 0; i < text.length(); i++) {
     char ch = text.charAt(i);

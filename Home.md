@@ -1,4 +1,4 @@
-### Lightweight Java Game Library 3 Tutorial
+# Lightweight Java Game Library 3 Tutorial
 
 This tutorial is for anyone who wants to get started with the new version of the
 [Lightweight Java Game Library](http://www.lwjgl.org/).  
@@ -16,4 +16,7 @@ change due to new or changed functions._
 * [[Rendering with Shaders|Rendering]]
 * [[Using Textures|Textures]]
   * [[Rendering fonts|Fonts]]
-* [[Batch rendering (coming soon...)|Batching]]
+* [[Batch rendering|Batching]]
+* [[Handling input|Input]]
+* [[Adding game logic|Game-logic]]
+  * [[Collision detection|Collision-detection]]
