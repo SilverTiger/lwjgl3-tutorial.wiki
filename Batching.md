@@ -142,7 +142,8 @@ numVertices = 0;
 
 ### Buffer mapping
 
-With small data chunks it is okay to use `glBufferSubData`, but when uploading more than 1 MB of data you should use another method to bring the data on the GPU. To improve performance you could use buffer mapping, for this you just have to rewrite `begin()` and `end()`. You also have to use a `ByteBuffer` instead of a `FloatBuffer`.
+With small data chunks it is okay to use `glBufferSubData`, but when uploading more than 1 MB of data you should use another method to bring the data on the GPU. To improve performance you could use buffer mapping, for this you just have to rewrite `begin()` and `end()`. You also have to use a `ByteBuffer` instead of a `FloatBuffer`.  
+_Well of course you could also make use of [`asFloatBuffer()`](http://docs.oracle.com/javase/7/docs/api/java/nio/ByteBuffer.html#asFloatBuffer()) if you really want to use a `FloatBuffer`._
 
 ``` java
 public void begin() {
@@ -161,8 +162,8 @@ public void end() {
 }
 ```
 
-The call to `glMapBuffer` will get you a pointer to the buffer's data storage, so that you can directly write to it, instead of `GL_READ_ONLY` you can also use `GL_WRITE_ONLY` or `GL_READ_WRITE`.  
-Before using the buffer you should unmap it with `glUnmapBuffer`. After that you don't have to upload the data to the GPU.
+The call to `glMapBuffer` will get you a pointer to the buffer's data storage, so that you can directly write to it, instead of `GL_WRITE_ONLY` you can also use `GL_READ_ONLY` or `GL_READ_WRITE`.  
+Before using the buffer you should unmap it with `glUnmapBuffer`. After that you don't have to upload the data to the GPU, the data is already there, so you can draw it directly.
 
 ## Next Steps
 
