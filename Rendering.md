@@ -259,19 +259,19 @@ Setting a uniform is almost similar to setting a vertex attribute, you get the l
 ``` java
 int uniModel = glGetUniformLocation(shaderProgram, "model");
 Matrix4f model = new Matrix4f();
-glUniformMatrix4(uniModel, false, model.getBuffer());
+glUniformMatrix4fv(uniModel, false, model.getBuffer());
 
 int uniView = glGetUniformLocation(shaderProgram, "view");
 Matrix4f view = new Matrix4f();
-glUniformMatrix4(uniView, false, view.getBuffer());
+glUniformMatrix4fv(uniView, false, view.getBuffer());
 
 int uniProjection = glGetUniformLocation(shaderProgram, "projection");
 float ratio = 640f / 480f;
 Matrix4f projection = Matrix4f.orthographic(-ratio, ratio, -1f, 1f, -1f, 1f);
-glUniformMatrix4(uniProjection, false, projection.getBuffer());
+glUniformMatrix4fv(uniProjection, false, projection.getBuffer());
 ```
 
-The parameter of the `glUniformMatrix4(location, transpose, values)` are pretty straight forward, `location` is the location we just got.  
+The parameter of the `glUniformMatrix4fv(location, transpose, values)` are pretty straight forward, `location` is the location we just got.  
 If `transpose` is set to true the matrix will get transposed before it gets used.  
 Like usual the `values` get provided by putting them into a `Buffer`.
 
@@ -322,7 +322,7 @@ public void render(float alpha) {
     glClear(GL_COLOR_BUFFER_BIT);
 
     Matrix4f model = Matrix4f.rotate(angle, 0f, 0f, 1f);
-    glUniformMatrix4(uniModel, false, model.getBuffer());
+    glUniformMatrix4fv(uniModel, false, model.getBuffer());
 
     glDrawArrays(GL_TRIANGLES, 0, 3);
 }
@@ -357,7 +357,7 @@ public void render(float alpha) {
 
     float lerpAngle = (1f - alpha) * previousAngle + alpha * angle;
     Matrix4f model = Matrix4f.rotate(lerpAngle, 0f, 0f, 1f);
-    glUniformMatrix4(uniModel, false, model.getBuffer());
+    glUniformMatrix4fv(uniModel, false, model.getBuffer());
 
     glDrawArrays(GL_TRIANGLES, 0, 3);
 }

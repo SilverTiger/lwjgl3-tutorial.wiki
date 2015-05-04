@@ -308,7 +308,7 @@ For easier scaling the orthographic projection was also changed to have a range 
 ``` java
 Matrix4f projection = Matrix4f.orthographic(0f, width, 0f, height, -1f, 1f);
 int uniProjection = glGetUniformLocation(shaderProgram, "projection");
-glUniformMatrix4(uniProjection, false, projection.getBuffer());
+glUniformMatrix4fv(uniProjection, false, projection.getBuffer());
 ```
 
 Now that we use a EBO we won't use `glDrawArrays(type, first, count)` to render that quad, we have to change it to `glDrawElements(mode, count, type, offset)`. The `mode` will be `GL_TRIANGLES`, count specifies how many vertices are to draw and `type` indicates the type of the index values in the EBO, `offset` should be clear.

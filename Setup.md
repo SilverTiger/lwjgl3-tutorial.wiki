@@ -3,7 +3,7 @@ This small guide is just to show you how to setup LWJGL3.
 ### Downloading LWJGL3
 
 1. The very first step is of course downloading the library, you can get it [here](http://www.lwjgl.org/download).  
-_Currently there is no release version, so get the stable or the nightly version._
+_This tutorial was made with [LWJGL 3.0.0a](http://build.lwjgl.org/release/3.0.0a/lwjgl-3.0.0a.zip)._
 2. After that just extract the `lwjgl.zip` file to any location you want it to be.
 3. You should now have the folders `doc`, `jar` and `native` and a file `src.zip`.
 
@@ -30,7 +30,7 @@ Now you can create a new project to test your setup. The following steps have to
 3. Of course select your LWJGL3 library
 4. Now right-click your project and click on **Properties**
 5. Go to the **Run** category
-6. Click into **VM Options** and type `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native` with this LWJGL3 will choose the right path for you, depending on your system.  
+6. Click into **VM Options** and type `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native` with this LWJGL3 will choose the right native files for you, depending on your system.  
 _Note that you could also set it programmatically with `System.setProperty("org.lwjgl.librarypath", "<path to the native folder>")`._
 
 #### Eclipse
@@ -49,7 +49,7 @@ The following steps have to be done for each project.
 11. Click on **Browse...** next to **Archive path**, go to your folder where you extracted `lwjgl.zip` and into the `doc` folder and select `javadoc.zip`
 12. Now in your main menu select **Run** -> **Run Configurations...**
 13. Select the **Arguments** tab
-14. Click into **VM arguments** and type `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native` with this LWJGL3 will choose the right path for you, depending on your system.  
+14. Click into **VM arguments** and type `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native` with this LWJGL3 will choose the right native files for you, depending on your system.  
 _Note that you could also set it programmatically with `System.setProperty("org.lwjgl.librarypath", "<path to the native folder>")`._
 
 #### IntelliJ IDEA
@@ -68,7 +68,7 @@ The following steps have to be done for each project.
 6. Now in your main menu select **Run** -> **Edit Configurations**
 7. Click on the green **+** and select **Application**
 8. Click into **Main class** and type the path to your main class
-9. Click into **VM options** and type `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native` with this LWJGL3 will choose the right path for you, depending on your system.  
+9. Click into **VM options** and type `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native` with this LWJGL3 will choose the right native files for you, depending on your system.  
 _Note that you could also set it programmatically with `System.setProperty("org.lwjgl.librarypath", "<path to the native folder>")`._
 
 #### Test your setup
@@ -80,8 +80,6 @@ You may also need to add `-Djava.awt.headless=true` as JVM argument to get acces
 If you get `Exception in thread "main" java.lang.UnsatisfiedLinkError: Failed to load the native library: lwjgl` you have not set the `org.lwjgl.librarypath` correctly. This is the most important part when setting up your project, so make sure you have set the native path to the right folder.
 
 ``` java
-package test.setup;
-
 import org.lwjgl.Sys;
 
 public class TestSetup {

@@ -14,4 +14,3 @@
 * [[Batch rendering|Batching]]
 * [[Handling input|Input]]
 * [[Adding game logic|Game-logic]]
-  * [[Collision detection|Collision-detection]]
