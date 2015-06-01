@@ -70,11 +70,11 @@ _You could also use two VBOs for vertex and color data respectively._
 ## Shaders
 
 The next step of initialization is to create and compile the shaders. In OpenGL you use the OpenGL Shading Language, in short just GLSL, which has a syntax similar to C.  
-For this tutorial we will use two simple shaders, a vertex shader and a fragment shader.
+For this tutorial we will use two simple shaders, a vertex shader and a fragment shader which are also the two shaders that have to be in every shader program.
 
 ### Vertex Shaders
 
-The vertex shader processes each vertex and its attributes to calculate its final vertex position. It also passes through the data that the fragment shader requires like color and texture coordinates.
+The vertex shader processes each vertex and its attributes to calculate its final vertex position (or just an updated vertex position if you use a tesselation or geometry shader afterwards). It also passes through the data that the fragment shader requires like color and texture coordinates.
 
 So let's take a look at our example shader.
 
@@ -207,7 +207,8 @@ glBindFragDataLocation(shaderProgram, 0, "fragColor");
 glLinkProgram(shaderProgram);
 ```
 
-You may notice `glBindFragDataLocation(shaderProgram, 0, "fragColor")` which wasn't mentioned above, this is because it is optional when we have just one `out` variable in our fragment shader and it gets bound to the color number 0 by default. _That command is also only available in `GL30`, so don't use it if you have an OpenGL 2.1 context_.  
+You may notice `glBindFragDataLocation(shaderProgram, 0, "fragColor")` which wasn't mentioned above, this is because it is optional when we have just one `out` variable in our fragment shader and it gets bound to the color number 0 by default.  
+_That command is also only available in `GL30`, so don't use it if you have an OpenGL 2.1 context_.  
 After linking the program you could check if it was successful by using the program info log.
 
 ``` java
@@ -253,7 +254,7 @@ And finally the `offset` specifies the offset to the first component of the firs
 Our initialization is almost done, the last thing is setting the uniform variables.  
 For this tutorial we have just three matrices as uniforms, but you could also pass other types of data. If you don't already know how to do vector and matrix maths you should take a look [here](http://www.mathsisfun.com/algebra/vectors.html) and [here](http://www.mathsisfun.com/algebra/matrix-introduction.html) or in the link provided as reference.
 
-But you don't have to implement it yourself if you don't want to since in this tutorial there are very basic vector and matrix classes provided, you can look at them [here](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/math).  
+But you don't have to implement it yourself if you don't want to, because in this tutorial there are very basic vector and matrix classes provided, you can look at them [here](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/math).  
 Setting a uniform is almost similar to setting a vertex attribute, you get the location first and then you set it.
 
 ``` java
@@ -363,7 +364,7 @@ public void render(float alpha) {
 }
 ```
 
-With interpolating between those two states it doesn't matte if you run at 5 UPS or if you are running at 60 UPS, it will always look like it has a smooth transformation.
+With interpolating between those two states it doesn't matter if you run at 5 UPS or if you are running at 60 UPS, it will always look like it has a smooth transformation.
 
 ### Cleaning up
 

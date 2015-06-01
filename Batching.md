@@ -22,12 +22,12 @@ vbo.bind(GL_ARRAY_BUFFER);
 vertices = BufferUtils.createFloatBuffer(4096);
 ```
 
-Normally we would now fill the `FloatBuffer` with our vertex data, but since we want to fill it dynamically we will do `glBufferData` with no data at all, but we tell OpenGL the size of data, so that the storage for our VBO gets allocated. We also use a different usage value, instead of `GL_STATIC_DRAW` we will use `GL_STREAM_DRAW`.
+Normally we would now fill the `FloatBuffer` with our vertex data, but since we want to fill it dynamically we will do `glBufferData` with no data at all, but we tell OpenGL the size of data, so that the storage for our VBO gets allocated. We also use a different usage value, instead of `GL_STATIC_DRAW` we will use `GL_DYNAMIC_DRAW`.
 
 ``` java
 /* Upload null data to allocate storage for the VBO */
 long size = vertices.capacity() * Float.BYTES;
-glBufferData(GL_ARRAY_BUFFER, size, GL_STREAM_DRAW);
+glBufferData(GL_ARRAY_BUFFER, size, GL_DYNAMIC_DRAW);
 ```
 
 Now is a good time to intodruce the different usage hints for a buffer. The first part (called frequency of access) can be one of these:
