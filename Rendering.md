@@ -35,7 +35,7 @@ The first thing we should do is creating a Vertex Array Object, or just VAO. It 
 
 ``` java
 int vao = glGenVertexArrays();
-glBindVertexArrays(vao);
+glBindVertexArray(vao);
 ```
 
 _You can find these two function in the `GL30` class of LWJGL3, so don't use this if you have requested an OpenGL 2.1 context._
