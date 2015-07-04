@@ -9,7 +9,9 @@ _This tutorial was made with [LWJGL 3.0.0a](http://build.lwjgl.org/release/3.0.0
 
 ### Setting up your favorite IDE
 
-Now that you have downloaded the library start up your IDE. 
+Now that you have downloaded the library start up your IDE.
+
+_Note that you can also use Maven or Gradle to setup your application. How to do that is described in [this example project](/badlogic/lwjgl3-maven-gradle)._
 
 #### NetBeans
 

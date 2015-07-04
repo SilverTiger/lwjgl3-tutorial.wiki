@@ -255,6 +255,8 @@ Our initialization is almost done, the last thing is setting the uniform variabl
 For this tutorial we have just three matrices as uniforms, but you could also pass other types of data. If you don't already know how to do vector and matrix maths you should take a look [here](http://www.mathsisfun.com/algebra/vectors.html) and [here](http://www.mathsisfun.com/algebra/matrix-introduction.html) or in the link provided as reference.
 
 But you don't have to implement it yourself if you don't want to, because in this tutorial there are very basic vector and matrix classes provided, you can look at them [here](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/math).  
+_For a more complete math library you may want to take a look at the [Java OpenGL Math Library (JOML)](/JOML-CI/JOML)._
+
 Setting a uniform is almost similar to setting a vertex attribute, you get the location first and then you set it.
 
 ``` java

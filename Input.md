@@ -418,7 +418,7 @@ There is just one last step for the tutorials, in the next part we will look int
 
 ## Source
 
-* [input(Ball) in Paddle.java](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/game/Paddle.java#L77)
+* [input(Entity) in Paddle.java](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/game/Paddle.java#L58-L81)
 
 ## References
 
