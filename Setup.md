@@ -11,7 +11,38 @@ _This tutorial was made with [LWJGL 3.0.0a](http://build.lwjgl.org/release/3.0.0
 
 Now that you have downloaded the library start up your IDE.
 
-_Note that you can also use Maven or Gradle to setup your application. How to do that is described in [this example project](/badlogic/lwjgl3-maven-gradle)._
+_Note that you can also use an IDE independent approach by using Ant Ivy, Maven or Gradle to setup your application. How to do that with Maven or Gradle is described in [this example project](/badlogic/lwjgl3-maven-gradle)._
+
+_For setting up with Ant Ivy you have to create a file called `ivy.xml` with following content:_
+
+``` xml
+<ivy-module version="2.0" xmlns:m="http://ant.apache.org/ivy/maven">
+    <dependencies>
+        <dependency org="org.lwjgl" name="lwjgl" rev="${lwjgl.version}"/>
+        <dependency org="org.lwjgl" name="lwjgl-platform" rev="${lwjgl.version}">
+            <artifact name="lwjgl-platform" m:classifier="natives-windows"/>
+            <artifact name="lwjgl-platform" m:classifier="natives-osx"/>
+            <artifact name="lwjgl-platform" m:classifier="natives-linux"/>
+        </dependency>
+    </dependencies>
+</ivy-module>
+```
+
+_With that you have to call `ivy:retrieve` in your Ant `build.xml` file, for that you have to add  the attribute `xmlns:ivy="antlib:org.apache.ivy.ant"` in your project tag. You may also want to add `<property name="lwjgl.version" value="3.0.0a"/>` for defining the LWJGL3 version. After that you need to unpack the *.jar files which contain the native libraries._
+
+_If you want to use a snapshot build of LWJGL3 you can get it from the SonaType repository. For this you need a `ivysettings.xml` file with following content:_
+
+``` xml
+<ivysettings>
+    <settings defaultResolver="sonatype"/>
+    <property name="sonatype-snapshots" value="https://oss.sonatype.org/content/repositories/snapshots"/>
+    <resolvers>
+        <ibiblio name="sonatype" m2compatible="true" root="${sonatype-snapshots}"/>
+    </resolvers>
+</ivysettings>
+```
+
+_With that you can change `lwjgl.version` to `3.0.0b-SNAPSHOT`._
 
 #### NetBeans
 
