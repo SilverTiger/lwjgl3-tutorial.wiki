@@ -64,7 +64,7 @@ Now you can create a new project to test your setup. The following steps have to
 4. Now right-click your project and click on **Properties**
 5. Go to the **Run** category
 6. Click into **VM Options** and type `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native` with this LWJGL3 will choose the right native files for you, depending on your system.  
-_Note that you could also set it programmatically with `System.setProperty("org.lwjgl.librarypath", "<path to the native folder>")`._
+_Note that you could also set it programmatically with `System.setProperty("org.lwjgl.librarypath", "<path to the native folder>")` or LWJGL's `Configuration.LIBRARY_PATH.set("<path to the native folder>")`._
 
 #### Eclipse
 
@@ -83,7 +83,7 @@ The following steps have to be done for each project.
 12. Now in your main menu select **Run** -> **Run Configurations...**
 13. Select the **Arguments** tab
 14. Click into **VM arguments** and type `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native` with this LWJGL3 will choose the right native files for you, depending on your system.  
-_Note that you could also set it programmatically with `System.setProperty("org.lwjgl.librarypath", "<path to the native folder>")`._
+_Note that you could also set it programmatically with `System.setProperty("org.lwjgl.librarypath", "<path to the native folder>")` or LWJGL's `Configuration.LIBRARY_PATH.set("<path to the native folder>")`._
 
 #### IntelliJ IDEA
 
@@ -102,7 +102,7 @@ The following steps have to be done for each project.
 7. Click on the green **+** and select **Application**
 8. Click into **Main class** and type the path to your main class
 9. Click into **VM options** and type `-Dorg.lwjgl.librarypath="<path to the extracted lwjgl.zip>/native` with this LWJGL3 will choose the right native files for you, depending on your system.  
-_Note that you could also set it programmatically with `System.setProperty("org.lwjgl.librarypath", "<path to the native folder>")`._
+_Note that you could also set it programmatically with `System.setProperty("org.lwjgl.librarypath", "<path to the native folder>")` or LWJGL's `Configuration.LIBRARY_PATH.set("<path to the native folder>")`._
 
 #### Test your setup
 
