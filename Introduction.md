@@ -21,7 +21,7 @@ Another way to make an error callback is to just create a new `GLFWErrorCallback
 For the sake of easiness we just create an error callback that prints to `System.err`.
 
 ``` java
-private GLFWErrorCallback errorCallback = Callbacks.errorCallbackPrint(System.err);
+private GLFWErrorCallback errorCallback = GLFWErrorCallback.createPrint(System.err);
 ```
 
 After that we just have to set the callback.
@@ -33,7 +33,7 @@ glfwSetErrorCallback(errorCallback);
 The next step is to initialize GLFW, this is done by calling `glfwInit()`.
 
 ``` java
-if (glfwInit() != GL_TRUE) {
+if (glfwInit() != GLFW_TRUE) {
     throw new IllegalStateException("Unable to initialize GLFW");
 }
 ```
@@ -60,7 +60,7 @@ private GLFWKeyCallback keyCallback = new GLFWKeyCallback() {
     @Override
     public void invoke(long window, int key, int scancode, int action, int mods) {
         if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
-            glfwSetWindowShouldClose(window, GL_TRUE);
+            glfwSetWindowShouldClose(window, GLFW_TRUE);
         }
     }
 };
@@ -73,11 +73,11 @@ glfwSetKeyCallback(window, keyCallback);
 ```
 
 When done creating a window you can also create the OpenGL context, which is needed for rendering.  
-This is done by calling `glfwMakeContextCurrent(window)`. In LWJGL you also have to call `createFromCurrent()` from the `GLContext` class, so that the library can detect the context and make the OpenGL bindings available for use.
+This is done by calling `glfwMakeContextCurrent(window)`. In LWJGL you also have to call `createCapabilities()` from the `GL` class, so that the library can detect the context and make the OpenGL bindings available for use.
 
 ``` java
 glfwMakeContextCurrent(window);
-GLContext.createFromCurrent();
+GL.createCapabilities();
 ```
 
 Now that you have your OpenGL context you can start rendering.
@@ -87,7 +87,7 @@ Now that you have your OpenGL context you can start rendering.
 We want our application to run until the window should get closed, so just do a simple while loop.
 
 ``` java
-while (glfwWindowShouldClose(window) != GL_TRUE) {
+while (glfwWindowShouldClose(window) != GLFW_TRUE) {
     /* Do something */
 }
 ```

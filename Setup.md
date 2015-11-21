@@ -3,7 +3,7 @@ This small guide is just to show you how to setup LWJGL3.
 ### Downloading LWJGL3
 
 1. The very first step is of course downloading the library, you can get it [here](http://www.lwjgl.org/download).  
-_This tutorial was made with [LWJGL 3.0.0a](http://build.lwjgl.org/release/3.0.0a/lwjgl-3.0.0a.zip)._
+_This tutorial was made with [LWJGL 3.0.0b](http://build.lwjgl.org/release/3.0.0b/lwjgl-3.0.0b.zip)._
 2. After that just extract the `lwjgl.zip` file to any location you want it to be.
 3. You should now have the folders `doc`, `jar` and `native` and a file `src.zip`.
 
@@ -11,7 +11,7 @@ _This tutorial was made with [LWJGL 3.0.0a](http://build.lwjgl.org/release/3.0.0
 
 Now that you have downloaded the library start up your IDE.
 
-_Note that you can also use an IDE independent approach by using Ant Ivy, Maven or Gradle to setup your application. How to do that with Maven or Gradle is described in [this example project](/badlogic/lwjgl3-maven-gradle)._
+_Note that you can also use an IDE independent approach by using Ant Ivy, Maven or Gradle to setup your application. Instructions for downloading LWJGL artifacts with Maven/Gradle/Ivy can be found in the [LWJGL3 project repository](https://github.com/LWJGL/lwjgl3)._
 
 _For setting up with Ant Ivy you have to create a file called `ivy.xml` with following content:_
 
@@ -28,7 +28,7 @@ _For setting up with Ant Ivy you have to create a file called `ivy.xml` with fol
 </ivy-module>
 ```
 
-_With that you have to call `ivy:retrieve` in your Ant `build.xml` file, for that you have to add  the attribute `xmlns:ivy="antlib:org.apache.ivy.ant"` in your project tag. You may also want to add `<property name="lwjgl.version" value="3.0.0a"/>` for defining the LWJGL3 version. After that you need to unpack the *.jar files which contain the native libraries._
+_With that you have to call `ivy:retrieve` in your Ant `build.xml` file, for that you have to add  the attribute `xmlns:ivy="antlib:org.apache.ivy.ant"` in your project tag. You may also want to add `<property name="lwjgl.version" value="3.0.0b"/>` for defining the LWJGL3 version. After that you need to unpack the *.jar files which contain the native libraries._
 
 _If you want to use a snapshot build of LWJGL3 you can get it from the SonaType repository. For this you need a `ivysettings.xml` file with following content:_
 
@@ -107,8 +107,8 @@ _Note that you could also set it programmatically with `System.setProperty("org.
 #### Test your setup
 
 After setting up your IDE just copy and paste this code, then run it. If it runs successfully then your setup is complete.  
-_On Mac OS X you may need to add `-XstartOnFirstThread` as JVM argument to start the application.  
-You may also need to add `-Djava.awt.headless=true` as JVM argument to get access to the AWT classes._
+_On Mac OS X you need to add `-XstartOnFirstThread` as JVM argument to start the application._  
+_You may also need to add `-Djava.awt.headless=true` as JVM argument to get access to the AWT classes._
 
 If you get `Exception in thread "main" java.lang.UnsatisfiedLinkError: Failed to load the native library: lwjgl` you have not set the `org.lwjgl.librarypath` correctly. This is the most important part when setting up your project, so make sure you have set the native path to the right folder.
 
@@ -118,7 +118,7 @@ import org.lwjgl.Sys;
 public class TestSetup {
 
     public static void main(String[] args) {
-        System.out.println("LWJGL Version " + Sys.getVersion() + " is working.");
+        System.out.println("LWJGL Version " + Version.getVersion() + " is working.");
     }
 }
 ```

@@ -7,7 +7,7 @@ Another way to get events is by calling `glfwWaitEvents()` which will wait until
 
 Another thing you might want to use is `glfwSetInputMode(window, mode, value)`.  
 The mode must be one of `GLFW_CURSOR`, `GLFW_STICKY_KEYS` or `GLFW_STICKY_MOUSE_BUTTONS`.  
-For `GLFW_STICKY_KEYS` and `GLFW_STICKY_MOUSE_BUTTONS` the value can be one of `GL_TRUE` and `GL_FALSE`.  
+For `GLFW_STICKY_KEYS` and `GLFW_STICKY_MOUSE_BUTTONS` the value can be one of `GLFW_TRUE` and `GLFW_FALSE`.  
 With `GLFW_CURSOR` the value can be one of `GLFW_CURSOR_NORMAL`, `GLFW_CURSOR_HIDDEN` or `GLFW_CURSOR_DISABLED`.
 
 ## Keyboard input
@@ -24,10 +24,10 @@ if (state == GLFW_PRESS) {
 ```
 
 But there is a problem with polling, you could miss a pressed key if it gets released before it gets polled, but there's a simple solution for it, you could just set sticky keys with the help of `glfwSetInputMode(window, mode, value)`.  
-If we set `GLFW_STICKY_KEYS` to `GL_TRUE` the key state will be `GLFW_PRESS` until you poll that key even if it has already been released. It is useful if you only want to know if a key was pressed and it isn't important in which order the keys where pressed.
+If we set `GLFW_STICKY_KEYS` to `GLFW_TRUE` the key state will be `GLFW_PRESS` until you poll that key even if it has already been released. It is useful if you only want to know if a key was pressed and it isn't important in which order the keys where pressed.
 
 ``` java
-glfwSetInputMode(window, GLFW_STICKY_KEYS, GL_TRUE);
+glfwSetInputMode(window, GLFW_STICKY_KEYS, GLFW_TRUE);
 ```
 
 Most of the time polling the input is sufficient, but it is recommended to use callbacks.  
@@ -134,7 +134,7 @@ We can set three different cursor modes via `glfwSetInputMode(window, GLFW_CURSO
 In addition to the cursor modes we could also make use of sticky buttons, they will work like the sticky keys that are described in the keyboard input part.
 
 ``` java
-glfwSetInputMode(window, GLFW_STICKY_MOUSE_BUTTONS, GL_TRUE);
+glfwSetInputMode(window, GLFW_STICKY_MOUSE_BUTTONS, GLFW_TRUE);
 ```
 
 ### Button input
@@ -208,7 +208,7 @@ glfwSetCursorEnterCallback(window, cursorEnterCallback = new GLFWCursorEnterCall
 
     @Override
     public void invoke(long window, int entered) {
-        if (entered == GL_TRUE) {
+        if (entered == GLFW_TRUE) {
             /* Mouse entered */
         } else {
             /* Mouse left */
@@ -218,7 +218,7 @@ glfwSetCursorEnterCallback(window, cursorEnterCallback = new GLFWCursorEnterCall
 
 // Lambda expression for Java 8
 glfwSetCursorEnterCallback(window, cursorEnterCallback = GLFWCursorEnterCallback((window, entered) -> {
-    if (entered == GL_TRUE) {
+    if (entered == GLFW_TRUE) {
         /* Mouse entered */
     } else {
         /* Mouse left */
@@ -226,7 +226,7 @@ glfwSetCursorEnterCallback(window, cursorEnterCallback = GLFWCursorEnterCallback
 }));
 ```
 
-As you can see the entered value is an `int` instead of a `boolean`. But it can have only two values, `GL_TRUE` if the cursor entered the window or `GL_FALSE` if the cursor left the window.
+As you can see the entered value is an `int` instead of a `boolean`. But it can have only two values, `GLFW_TRUE` if the cursor entered the window or `GLFW_FALSE` if the cursor left the window.
 
 ### Scroll input
 
@@ -356,11 +356,11 @@ glfwDestroyCursor(cursor);
 
 Controllers don't have callbacks, so if you want to use them you have to rely on polling the controller input. In GLFW they are referred as joystick, but you can use also gamepad with that methods.
 
-Before using a controller you should check if it is present, this can be done by calling `glfwJoystickPresent(joy)` where `joy` is a value like `GLFW_JOYSTICK_<num>` this goes from `GLFW_JOYSTICK_1` to `GLFW_JOYSTICK_LAST` which is the same as `GLFW_JOYSTICK_16`. This method will return `GL_TRUE` if the cursor is present or `GL_FALSE` if not.
+Before using a controller you should check if it is present, this can be done by calling `glfwJoystickPresent(joy)` where `joy` is a value like `GLFW_JOYSTICK_<num>` this goes from `GLFW_JOYSTICK_1` to `GLFW_JOYSTICK_LAST` which is the same as `GLFW_JOYSTICK_16`. This method will return `GLFW_TRUE` if the cursor is present or `GLFW_FALSE` if not.
 
 ``` java
 int present = glfwJoystickPresent(GLFW_JOYSTICK_1);
-if (present == GL_TRUE) {
+if (present == GLFW_TRUE) {
     System.out.println("Controller 1 is present!);
 }
 ```

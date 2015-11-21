@@ -73,67 +73,33 @@ You set them exaclty like `GL_NEAREST` and `GL_LINEAR`.
 ### Uploading picture data
 
 Now that we have set the texture parameters we can upload the image data!  
-But in OpenGL there is no method to load the pure image data, but luckily for us in Java you can do it with the help of `BufferedImage` and `ImageIO`.
+But in OpenGL there is no method to load the pure image data, but luckily for us in LWJGL you can do it with the help of `STBImage`.
 
-Loading the image is pretty straight forward, you can do it with an `InputStream` or with a `File` for example.  
-You can get the supported image formats with `ImageIO.getReaderFileSuffixes()`, but `ImageIO` should be able to load `*.jpg`, `*.bmp`, `*.gif`, `*.png`, `*.jpeg` or `*.wbmp` files. For other file formats you could either write your own reader or search for an external API for loading images.
+With `STBImage` loading a texture is done with a few lines. The supported formats are `JPEG`, `PNG`, `TGA`, `BMP`, `PSD`, `GIF`, `HDR`, `PIC` and `PNM`.  
+Before loading the image you have to prepare some buffers for storing width, height and components of the image.
 
 ``` java
-InputStream in = new FileInputStream(path);
-BufferedImage image = ImageIO.read(in);
+IntBuffer w = BufferUtils.createIntBuffer(1);
+IntBuffer h = BufferUtils.createIntBuffer(1);
+IntBuffer comp = BufferUtils.createIntBuffer(1);
 ```
 
-After loading the image into a `BufferedImage` the origin is at the top left, but since we don't want that we just flip the picture vertically.
+If you want to have your origin at the bottom left instead of the top left you can call `stbi_set_flip_vertically_on_load(1)`, so that the image will get loaded with the origin on the bottom left.  
+After that you just have to call `stbi_load(path, w, h, comp, req_comp)` where `path` is the file path to your image. The variables `w`, `h` and `comp` are used for storing width, height and the number of components like already said. With `req_comp` you can force the number of components to use `1`, `2`, `3` or `4` components per pixel, if you set `req_comp` to `0` it will use the image's default number of components. If loading fails `stbi_load` will return `null`, but you can get the error by calling `stbi_failure_reason()`.
 
 ``` java
-AffineTransform transform = AffineTransform.getScaleInstance(1f, -1f);
-transform.translate(0, -image.getHeight());
-AffineTransformOp operation = new AffineTransformOp(transform, AffineTransformOp.TYPE_NEAREST_NEIGHBOR);
-image = operation.filter(image, null);
-```
-
-Now we have the image with it's origin at the bottom left, so we can start extracting each pixel with a simple call to `getRGB(startX, startY, w, h, rgbArray, offset, scansize)`, the `scansize` should be the image width and the `offset` should be `0`.
-
-``` java
-int width = image.getWidth();
-int height = image.getHeight();
-
-int[] pixels = new int[width * height];
-image.getRGB(0, 0, width, height, pixels, 0, width);
-```
-
-This gets the pixels in the ARGB format. With LWJGL3 you have to upload the data by using a `ByteBuffer`, so the last thing we have to do is putting the pixels in the buffer, you should note that in OpenGL a color is represented in RGBA format with each component as a single byte, so our `ByteBuffer` needs a capacity of `width * height * 4`.  
-We also do some bit shifting, but let's take a look at the code.
-
-``` java
-ByteBuffer buffer = BufferUtils.createByteBuffer(width * height * 4);
-
-for (int y = 0; y < height; y++) {
-    for (int x = 0; x < width; x++) {
-        /* Pixel as RGBA: 0xAARRGGBB */
-        int pixel = pixels[y * width + x];
-
-        /* Red component 0xAARRGGBB >> (4 * 4) = 0x0000AARR */
-        buffer.put((byte) ((pixel >> 16) & 0xFF));
-
-        /* Green component 0xAARRGGBB >> (2 * 4) = 0x00AARRGG */
-        buffer.put((byte) ((pixel >> 8) & 0xFF));
-
-        /* Blue component 0xAARRGGBB >> 0 = 0xAARRGGBB */
-        buffer.put((byte) (pixel & 0xFF));
-
-        /* Alpha component 0xAARRGGBB >> (6 * 4) = 0x000000AA */
-        buffer.put((byte) ((pixel >> 24) & 0xFF));
-    }
+stbi_set_flip_vertically_on_load(1);
+ByteBuffer image = stbi_load(path, w, h, comp, 4);
+if (image == null) {
+    throw new RuntimeException("Failed to load a texture file!"
+            + System.lineSeparator() + stbi_failure_reason());
 }
 
-/* Do not forget to flip the buffer! */
-buffer.flip();
+int width = w.get();
+int height = h.get();
 ```
 
-The bit shifting may look a bit complicated, but let's take the red component as example.  
-We have the pixel in ARGB format, so in hexadecimal it is represented as `0xAARRGGBB`, but we only want the `0xRR` part of that pixel. Since we know that each hexadecimal value is represented as 4 bits we shift the `0xGGBB` out, that are 4 * 4 bits, that means that we shift the pixel 16 bits to the right and we have `0x0000AARR` left. To get the red component out of that value we do a bitwise and with a `0xFF` mask, so we get `0x000000RR` which is the same as `0xRR`.  
-But enough of bit operations, after going through both loops we have all the color data in our `ByteBuffer`, but most importantly, **do not forget to flip the buffer or it will crash your JVM**!  
+_Alternatively you can also load your picture with AWT, you can read how to do that in the Appendix._
 
 Finally we can store the image data on our GPU by calling `glTexImage2D(target, level, internalFormat, width, height, border, format, type, pixels)`. The `target` should be clear by now, the `level` specifies the level-of-detail number, it was used in legacy OpenGL for mipmaps, in modern OpenGL this value should be 0. The number of color components in the texture is specified by the `internalFormat`, `width` and `height` is just the width and height of the image. The `border` value should also be 0. The `format` specifies just the format of the texture and the `type` specifies the data type of the pixel data. Last but not least the `pixels` is a buffer that contains the pure pixel data.
 
@@ -334,3 +300,67 @@ That's it for this part, next time we will see [[how to use batch rendering|Batc
 ## References
 
 * [OpenGL - Textures](https://open.gl/textures)
+
+## Appendix
+
+### Loading Textures with AWT
+
+If you want to load your textures without using STB you can do it by using AWT's `BufferedImage` and `ImageIO`. Loading the image is pretty straight forward, you can do it with an `InputStream` or with a `File` for example.  
+You can get the supported image formats with `ImageIO.getReaderFileSuffixes()`, but `ImageIO` should be able to load `*.jpg`, `*.bmp`, `*.gif`, `*.png`, `*.jpeg` or `*.wbmp` files. For other file formats you could either write your own reader or search for an external API for loading images.
+
+``` java
+InputStream in = new FileInputStream(path);
+BufferedImage image = ImageIO.read(in);
+```
+
+After loading the image into a `BufferedImage` the origin is at the top left, but since we don't want that we just flip the picture vertically.
+
+``` java
+AffineTransform transform = AffineTransform.getScaleInstance(1f, -1f);
+transform.translate(0, -image.getHeight());
+AffineTransformOp operation = new AffineTransformOp(transform, AffineTransformOp.TYPE_NEAREST_NEIGHBOR);
+image = operation.filter(image, null);
+```
+
+Now we have the image with it's origin at the bottom left, so we can start extracting each pixel with a simple call to `getRGB(startX, startY, w, h, rgbArray, offset, scansize)`, the `scansize` should be the image width and the `offset` should be `0`.
+
+``` java
+int width = image.getWidth();
+int height = image.getHeight();
+
+int[] pixels = new int[width * height];
+image.getRGB(0, 0, width, height, pixels, 0, width);
+```
+
+This gets the pixels in the ARGB format. With LWJGL3 you have to upload the data by using a `ByteBuffer`, so the last thing we have to do is putting the pixels in the buffer, you should note that in OpenGL a color is represented in RGBA format with each component as a single byte, so our `ByteBuffer` needs a capacity of `width * height * 4`.  
+We also do some bit shifting, but let's take a look at the code.
+
+``` java
+ByteBuffer buffer = BufferUtils.createByteBuffer(width * height * 4);
+
+for (int y = 0; y < height; y++) {
+    for (int x = 0; x < width; x++) {
+        /* Pixel as RGBA: 0xAARRGGBB */
+        int pixel = pixels[y * width + x];
+
+        /* Red component 0xAARRGGBB >> (4 * 4) = 0x0000AARR */
+        buffer.put((byte) ((pixel >> 16) & 0xFF));
+
+        /* Green component 0xAARRGGBB >> (2 * 4) = 0x00AARRGG */
+        buffer.put((byte) ((pixel >> 8) & 0xFF));
+
+        /* Blue component 0xAARRGGBB >> 0 = 0xAARRGGBB */
+        buffer.put((byte) (pixel & 0xFF));
+
+        /* Alpha component 0xAARRGGBB >> (6 * 4) = 0x000000AA */
+        buffer.put((byte) ((pixel >> 24) & 0xFF));
+    }
+}
+
+/* Do not forget to flip the buffer! */
+buffer.flip();
+```
+
+The bit shifting may look a bit complicated, but let's take the red component as example.  
+We have the pixel in ARGB format, so in hexadecimal it is represented as `0xAARRGGBB`, but we only want the `0xRR` part of that pixel. Since we know that each hexadecimal value is represented as 4 bits we shift the `0xGGBB` out, that are 4 * 4 bits, that means that we shift the pixel 16 bits to the right and we have `0x0000AARR` left. To get the red component out of that value we do a bitwise and with a `0xFF` mask, so we get `0x000000RR` which is the same as `0xRR`.  
+But enough of bit operations, after going through both loops we have all the color data in our `ByteBuffer`, but most importantly, **do not forget to flip the buffer or it will crash your JVM**!  
