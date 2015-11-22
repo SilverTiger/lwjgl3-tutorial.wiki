@@ -92,7 +92,7 @@ while (glfwWindowShouldClose(window) != GLFW_TRUE) {
 }
 ```
 
-The `GL_TRUE` comes from the `GL11` class and is really just a 1, but it is best if you write it out and make a static import to it.
+The `GLFW_TRUE` comes from the `GLFW` class and is really just a 1, but it is best if you write it out and make a static import of it.
 
 Inside the loop you can do any OpenGL calls to render your application, in the example code it is just a rotating triangle.  
 For the correct rotating we need a time source. Luckily GLFW3 has its own high-resolution timer by calling `glfwGetTime()`. It will give you the passed seconds since `glfwInit()` as a double.

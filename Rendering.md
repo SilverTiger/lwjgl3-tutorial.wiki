@@ -17,7 +17,7 @@ long window = glfwCreateWindow(width, height, title, NULL, NULL);
 First we reset the window hints to its defaults with `glfwDefaultWindowHints()` in case there was already created another window with other window hints.  
 `GLFW_CONTEXT_VERSION_MAJOR` and `GLFW_CONTEXT_VERSION_MINOR` should be self-evident, it just tells GLFW to create a 3.2 context.  
 With `GLFW_OPENGL_PROFILE` we specify that we want to use core functionality. If you want to use and OpenGL version below 3.2 you have to use `GLFW_OPENGL_ANY_PROFILE`, which is the default value for this hint.  
-The `GLFW_OPENGL_FORWARD_COMPAT` hint specifies if the OpenGL context should be forward compatible, if set to true it will deactivate all deprecated functionalities. If this is used with an OpenGL version below 3.0 this hint will get ignored.
+The `GLFW_OPENGL_FORWARD_COMPAT` hint specifies if the OpenGL context should be forward compatible, if set to `GLFW_TRUE` it will deactivate all deprecated functionalities. If this is used with an OpenGL version below 3.0 this hint will get ignored.
 
 _If your graphic card doesn't support OpenGL version 3.2 the window will be `NULL`, in that case try creating a legacy OpenGL 2.1 context like in the following code._
 
