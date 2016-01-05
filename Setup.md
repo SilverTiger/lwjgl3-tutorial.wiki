@@ -113,7 +113,7 @@ _You may also need to add `-Djava.awt.headless=true` as JVM argument to get acce
 If you get `Exception in thread "main" java.lang.UnsatisfiedLinkError: Failed to load the native library: lwjgl` you have not set the `org.lwjgl.librarypath` correctly. This is the most important part when setting up your project, so make sure you have set the native path to the right folder.
 
 ``` java
-import org.lwjgl.Sys;
+import org.lwjgl.Version;
 
 public class TestSetup {
 
