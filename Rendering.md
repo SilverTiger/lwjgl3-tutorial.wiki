@@ -44,6 +44,7 @@ _You can find these two function in the `GL30` class of LWJGL3, so don't use thi
 
 In the old fixed function pipeline you just passed your vertices in every rendering call between `glBegin(target)` and `glEnd()`, but the modern way is to put them into a Vertex Buffer Object (VBO).  
 The VBO is used to store all your vertex data on your GPU. With LWJGL you have to create a `Buffer` to pass your vertices to the GPU. In our simple example we will take the triangle from the [[Introduction tutorial|Introduction]]. For creating the buffer we use LWJGLs `BufferUtil` to create an appropriate `FloatBuffer`.  
+_You may also want to create a `ByteBuffer` with jemalloc by calling `je_malloc(size)` but in that case you have to free the buffer yourself by calling `je_free(buffer)`._  
 _Note that by convention the vertices are ordered counter-clockwise._
 
 ``` java
