@@ -11,7 +11,7 @@ _This tutorial was made with [LWJGL 3.0.0b](http://build.lwjgl.org/release/3.0.0
 
 Now that you have downloaded the library start up your IDE.
 
-_Note that you can also use an IDE independent approach by using Ant Ivy, Maven or Gradle to setup your application. Instructions for downloading LWJGL artifacts with Maven/Gradle/Ivy can be found in the [LWJGL3 project repository](https://github.com/LWJGL/lwjgl3)._
+_Note that you can also use an IDE independent approach by using Ant Ivy, Maven or Gradle to setup your application. Instructions for downloading LWJGL artifacts with Maven/Gradle/Ivy can be found in the [LWJGL3 project repository readme](https://github.com/LWJGL/lwjgl3/blob/master/README.md)._
 
 _For setting up with Ant Ivy you have to create a file called `ivy.xml` with following content:_
 
