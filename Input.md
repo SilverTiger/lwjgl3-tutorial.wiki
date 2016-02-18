@@ -46,7 +46,7 @@ glfwSetKeyCallback(window, keyCallback = new GLFWKeyCallback() {
 And if you are using Java 8 you could even use lambda expressions because the `GLFWKeyCallback` provides also a single abstract method (or simply SAM).
 
 ``` java
-glfwSetKeyCallback(window, keyCallback = GLFWKeyCallback((window, key, scancode, action, mods) -> {
+glfwSetKeyCallback(window, keyCallback = GLFWKeyCallback.create((window, key, scancode, action, mods) -> {
     /* Do something */
 }));
 ```
@@ -79,7 +79,7 @@ glfwSetCharCallback(window, charCallback = new GLFWCharCallback() {
 }
 
 // Lambda expression for Java 8
-glfwSetCharCallback(window, charCallback = GLFWCharCallback((window, codepoint) -> {
+glfwSetCharCallback(window, charCallback = GLFWCharCallback.create((window, codepoint) -> {
     /* Do something */
 }));
 ```
@@ -105,7 +105,7 @@ glfwSetCharModsCallback(window, charModsCallback = new GLFWCharModsCallback() {
 }
 
 // Lambda expression for Java 8
-glfwSetCharModsCallback(window, charModsCallback = GLFWCharModsCallback((window, codepoint, mods) -> {
+glfwSetCharModsCallback(window, charModsCallback = GLFWCharModsCallback.create((window, codepoint, mods) -> {
     /* Do something */
 }));
 ```
@@ -162,7 +162,7 @@ glfwSetMouseButtonCallback(window, mouseButtonCallback = new GLFWMouseButtonCall
 }
 
 // Lambda expression for Java 8
-glfwSetMouseButtonCallback(window, mouseButtonCallback = GLFWMouseButtonCallback((window, button, action, mods) -> {
+glfwSetMouseButtonCallback(window, mouseButtonCallback = GLFWMouseButtonCallback.create((window, button, action, mods) -> {
     /* Do something */
 }));
 ```
@@ -194,7 +194,7 @@ glfwSetCursorPosCallback(window, cursorPosCallback = new GLFWCursorPosCallback()
 }
 
 // Lambda expression for Java 8
-glfwSetCursorPosCallback(window, cursorPosCallback = GLFWCursorPosCallback((window, xpos, ypos) -> {
+glfwSetCursorPosCallback(window, cursorPosCallback = GLFWCursorPosCallback.create((window, xpos, ypos) -> {
     /* Do something */
 }));
 ```
@@ -217,7 +217,7 @@ glfwSetCursorEnterCallback(window, cursorEnterCallback = new GLFWCursorEnterCall
 }
 
 // Lambda expression for Java 8
-glfwSetCursorEnterCallback(window, cursorEnterCallback = GLFWCursorEnterCallback((window, entered) -> {
+glfwSetCursorEnterCallback(window, cursorEnterCallback = GLFWCursorEnterCallback.create((window, entered) -> {
     if (entered == GLFW_TRUE) {
         /* Mouse entered */
     } else {
@@ -242,7 +242,7 @@ glfwSetScrollCallback(window, scrollCallback = new GLFWScrollCallback() {
 }
 
 // Lambda expression for Java 8
-glfwSetScrollCallback(window, scrollCallback = GLFWScrollCallback((window, xoffset, yoffset) -> {
+glfwSetScrollCallback(window, scrollCallback = GLFWScrollCallback.create((window, xoffset, yoffset) -> {
     /* Do something */
 }));
 ```
@@ -264,15 +264,15 @@ glfwSetDropCallback(window, dropCallback = new GLFWDropCallback() {
 }
 
 // Lambda expression for Java 8
-glfwSetDropCallback(window, dropCallback = GLFWDropCallback((window, count, names) -> {
+glfwSetDropCallback(window, dropCallback = GLFWDropCallback.create((window, count, names) -> {
     /* Do something */
 }));
 ```
 
-The first two values are pretty self-explanatory, `window` should be clear and the `count` value tells you how many paths you dropped into the window. Now the `names` value is a pointer to the array of UTF-8 encoded path names of the dropped files, if you want to get the path names you have use the `Callbacks` class.
+The first two values are pretty self-explanatory, `window` should be clear and the `count` value tells you how many paths you dropped into the window. Now the `names` value is a pointer to the array of UTF-8 encoded path names of the dropped files, if you want to get the path names you have use the `GLFWDropCallback` class.
 
 ``` java
-String[] pathNames = Callbacks.dropCallbackNamesString(count, names);
+String[] pathNames = GLFWDropCallback.getNames(count, names);
 for (int i = 0; i < count; i ++) {
     System.out.println(pathNames[i]);
 }
@@ -329,10 +329,10 @@ for (int y = 0; y < height; y++) {
 buffer.flip();
 ```
 
-Note that this time you have the image data in RGBA format with its origin in the top left corner. Now for using that image data we need to use the `GLFWimage` class to allocate memory. After that we can create the GLFW cursor.
+Note that this time you have the image data in RGBA format with its origin in the top left corner. Now for using that image data we need to use the `GLFWImage` class to allocate memory. After that we can create the GLFW cursor.
 
 ``` java
-ByteBuffer glfwImage = GLFWimage.malloc(width, height, buffer);
+ByteBuffer glfwImage = GLFWImage.malloc(width, height, buffer);
 
 long cursor = glfwCreateCursor(glfwImage, xhot, yhot);
 glfwSetCursor(window, cursor);
