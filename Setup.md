@@ -124,3 +124,13 @@ public class TestSetup {
 ```
 
 After setting up the library and your IDE it is time to [[get started|Introduction]].
+
+## Appendix
+
+### Building from command line
+
+Of course you could also compile your project from command line by calling `javac -d <path to build directory> -cp <path to lwjgl.jar> <list of source files>` in the root directory.  
+_For example in this project you would call `javac -d build/ -cp lib/lwjgl.jar src/silvertiger/tutorial/lwjgl/*.java src/silvertiger/tutorial/lwjgl/**/*.java` for compiling._
+
+After that you can run it with `java -cp <path to build directory>:<path to lwjgl.jar>:<path to native jar> <main class>`.  
+_In the example project it is `java -cp build/:lib/lwjgl.jar:lib/lwjgl-platform-natives-windows.jar silvertiger.tutorial.lwjgl.Main`._

@@ -58,7 +58,7 @@ glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 You may also want to generate a mipmap that contains images at multiple level of details. This is simply done with a call to `glGenerateMipMap(target)`.
 
 ``` java
-glGenerateMipMat(GL_TEXTURE_2D);
+glGenerateMipMap(GL_TEXTURE_2D);
 ```
 
 To use that mipmap there are four different filtering parameters.
