@@ -3,7 +3,7 @@ This small guide is just to show you how to setup LWJGL3.
 ### Downloading LWJGL3
 
 1. The very first step is of course downloading the library, you can get it [here](http://www.lwjgl.org/download).  
-_This tutorial was made with [LWJGL 3.0.0b](http://build.lwjgl.org/release/3.0.0b/lwjgl-3.0.0b.zip)._
+_This tutorial was made with [LWJGL 3.0.0](http://build.lwjgl.org/release/3.0.0/lwjgl-3.0.0.zip)._
 2. After that just extract the `lwjgl.zip` file to any location you want it to be.
 3. You should now have the folders `doc`, `jar` and `native` and a file `src.zip`.
 
@@ -28,7 +28,7 @@ _For setting up with Ant Ivy you have to create a file called `ivy.xml` with fol
 </ivy-module>
 ```
 
-_With that you have to call `ivy:retrieve` in your Ant `build.xml` file, for that you have to add  the attribute `xmlns:ivy="antlib:org.apache.ivy.ant"` in your project tag. You may also want to add `<property name="lwjgl.version" value="3.0.0b"/>` for defining the LWJGL3 version. After that you need to unpack the *.jar files which contain the native libraries._
+_With that you have to call `ivy:retrieve` in your Ant `build.xml` file, for that you have to add  the attribute `xmlns:ivy="antlib:org.apache.ivy.ant"` in your project tag. You may also want to add `<property name="lwjgl.version" value="3.0.0"/>` for defining the LWJGL3 version. After that you need to unpack the *.jar files which contain the native libraries._
 
 _If you want to use a snapshot build of LWJGL3 you can get it from the SonaType repository. For this you need a `ivysettings.xml` file with following content:_
 
@@ -42,7 +42,8 @@ _If you want to use a snapshot build of LWJGL3 you can get it from the SonaType 
 </ivysettings>
 ```
 
-_With that you can change `lwjgl.version` to `3.0.0b-SNAPSHOT`._
+_With that you can change `lwjgl.version` to something like `3.0.1-SNAPSHOT`.  
+You could also use a wildcard version like `3.0.+`, with this you will get the latest sub-version of `3.0.x`._
 
 #### NetBeans
 

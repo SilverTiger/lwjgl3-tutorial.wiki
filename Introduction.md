@@ -33,7 +33,7 @@ glfwSetErrorCallback(errorCallback);
 The next step is to initialize GLFW, this is done by calling `glfwInit()`.
 
 ``` java
-if (glfwInit() != GLFW_TRUE) {
+if (!glfwInit()) {
     throw new IllegalStateException("Unable to initialize GLFW");
 }
 ```
@@ -60,7 +60,7 @@ private GLFWKeyCallback keyCallback = new GLFWKeyCallback() {
     @Override
     public void invoke(long window, int key, int scancode, int action, int mods) {
         if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
-            glfwSetWindowShouldClose(window, GLFW_TRUE);
+            glfwSetWindowShouldClose(window, true);
         }
     }
 };
@@ -87,12 +87,10 @@ Now that you have your OpenGL context you can start rendering.
 We want our application to run until the window should get closed, so just do a simple while loop.
 
 ``` java
-while (glfwWindowShouldClose(window) != GLFW_TRUE) {
+while (!glfwWindowShouldClose(window)) {
     /* Do something */
 }
 ```
-
-The `GLFW_TRUE` comes from the `GLFW` class and is really just a 1, but it is best if you write it out and make a static import of it.
 
 Inside the loop you can do any OpenGL calls to render your application, in the example code it is just a rotating triangle.  
 For the correct rotating we need a time source. Luckily GLFW3 has its own high-resolution timer by calling `glfwGetTime()`. It will give you the passed seconds since `glfwInit()` as a double.
@@ -118,14 +116,16 @@ First you should destroy your window, and after that release the event callbacks
 
 ``` java
 glfwDestroyWindow(window);
-keyCallback.release();
+keyCallback.free();
 ```
+
+_Alternatively you could use `Callbacks.free(window)` for releasing all callbacks with just one function._
 
 After destroying the window and releasing its callbacks you should terminate GLFW and finally release the error callback.
 
 ``` java
 glfwTerminate();
-errorCallback.release();
+errorCallback.free();
 ```
 
 This is everything you should know for a quick start into LWJGL3, if something is unclear or you found a mistake just tell me.
