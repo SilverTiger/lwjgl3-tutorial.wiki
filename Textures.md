@@ -305,6 +305,8 @@ That's it for this part, next time we will see [[how to use batch rendering|Batc
 
 ### Loading Textures with AWT
 
+_If you want to use AWT with Mac OS X you need to set `java.awt.headless` to `true` by either calling `System.setProperty("java.awt.headless", "true")` or by using the `-Djava.awt.headless=true` JVM argument._
+
 If you want to load your textures without using STB you can do it by using AWT's `BufferedImage` and `ImageIO`. Loading the image is pretty straight forward, you can do it with an `InputStream` or with a `File` for example.  
 You can get the supported image formats with `ImageIO.getReaderFileSuffixes()`, but `ImageIO` should be able to load `*.jpg`, `*.bmp`, `*.gif`, `*.png`, `*.jpeg` or `*.wbmp` files. For other file formats you could either write your own reader or search for an external API for loading images.
 
