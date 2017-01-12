@@ -11,7 +11,7 @@ private int numVertices;
 private boolean drawing;
 ```
 
-Now we can initialize the shader program almost like in the previous tutorials. First we create and bind the VAO, after that we create the VBO, but this time there is something different. First we create the VBO and bind it, then we create our `FloatBuffer`, it will have the maximal size of the batch. The optimal size for a batch is between 1-4 MB. But in this tutorial we use a batch with about 16 KB, that are 4096 floats.
+Now we can initialize the shader program almost like in the previous tutorials. First we create and bind the VAO, after that we create the VBO, but this time there is something different. First we create the VBO and bind it, then we create our `FloatBuffer`, it will have the maximal size of the batch. The optimal size for a batch is between 1-4 MB. But in this tutorial we use a batch with about 16 KB, that are 4096 floats. This time we will use LWJGL's `MemoryUtil` because we want to use the buffer as long as our application is running. When disposing the buffer you have to call `MemoryUtil.memFree(buffer)`.
 
 ``` java
 /* Generate Vertex Buffer Object */
@@ -19,7 +19,7 @@ vbo = new VertexBufferObject();
 vbo.bind(GL_ARRAY_BUFFER);
 
 /* Create FloatBuffer */
-vertices = BufferUtils.createFloatBuffer(4096);
+vertices = MemoryUtil.memAllocFloat(4096);
 ```
 
 Normally we would now fill the `FloatBuffer` with our vertex data, but since we want to fill it dynamically we will do `glBufferData` with no data at all, but we tell OpenGL the size of data, so that the storage for our VBO gets allocated. We also use a different usage value, instead of `GL_STATIC_DRAW` we will use `GL_DYNAMIC_DRAW`.

@@ -43,7 +43,7 @@ glfwSetKeyCallback(window, keyCallback = new GLFWKeyCallback() {
 }
 ```
 
-And if you are using Java 8 you could even use lambda expressions because the `GLFWKeyCallback` provides also a single abstract method (or simply SAM).
+Alternatively you could also use lambda expressions because the `GLFWKeyCallback` provides also a single abstract method (or simply SAM).
 
 ``` java
 glfwSetKeyCallback(window, keyCallback = GLFWKeyCallback.create((window, key, scancode, action, mods) -> {
@@ -78,7 +78,7 @@ glfwSetCharCallback(window, charCallback = new GLFWCharCallback() {
     }
 }
 
-// Lambda expression for Java 8
+// Lambda expression (alternative)
 glfwSetCharCallback(window, charCallback = GLFWCharCallback.create((window, codepoint) -> {
     /* Do something */
 }));
@@ -104,7 +104,7 @@ glfwSetCharModsCallback(window, charModsCallback = new GLFWCharModsCallback() {
     }
 }
 
-// Lambda expression for Java 8
+// Lambda expression (alternative)
 glfwSetCharModsCallback(window, charModsCallback = GLFWCharModsCallback.create((window, codepoint, mods) -> {
     /* Do something */
 }));
@@ -161,7 +161,7 @@ glfwSetMouseButtonCallback(window, mouseButtonCallback = new GLFWMouseButtonCall
     }
 }
 
-// Lambda expression for Java 8
+// Lambda expression (alternative)
 glfwSetMouseButtonCallback(window, mouseButtonCallback = GLFWMouseButtonCallback.create((window, button, action, mods) -> {
     /* Do something */
 }));
@@ -175,8 +175,8 @@ Polling the cursor position is done by calling `glfwGetCursorPos(window, xpos, y
 The value you will get from `xpos` is between `0` and `framebufferWidth`, `ypos` is between `0` and `framebufferHeight` with its origin at the top left corner.
 
 ``` java
-DoubleBuffer xpos = BufferUtils.createDoubleBuffer(1);
-DoubleBuffer ypos = BufferUtils.createDoubleBuffer(1);
+DoubleBuffer xpos = stack.mallocDouble(1);
+DoubleBuffer ypos = stack.mallocDouble(1);
 glfwGetCursorPos(window, xpos, ypos);
 
 System.out.println("CursorPos: " + xpos.get() + "," + ypos.get());
@@ -193,7 +193,7 @@ glfwSetCursorPosCallback(window, cursorPosCallback = new GLFWCursorPosCallback()
     }
 }
 
-// Lambda expression for Java 8
+// Lambda expression (alternative)
 glfwSetCursorPosCallback(window, cursorPosCallback = GLFWCursorPosCallback.create((window, xpos, ypos) -> {
     /* Do something */
 }));
@@ -216,7 +216,7 @@ glfwSetCursorEnterCallback(window, cursorEnterCallback = new GLFWCursorEnterCall
     }
 }
 
-// Lambda expression for Java 8
+// Lambda expression (alternative)
 glfwSetCursorEnterCallback(window, cursorEnterCallback = GLFWCursorEnterCallback.create((window, entered) -> {
     if (entered == GLFW_TRUE) {
         /* Mouse entered */
@@ -241,7 +241,7 @@ glfwSetScrollCallback(window, scrollCallback = new GLFWScrollCallback() {
     }
 }
 
-// Lambda expression for Java 8
+// Lambda expression (alternative)
 glfwSetScrollCallback(window, scrollCallback = GLFWScrollCallback.create((window, xoffset, yoffset) -> {
     /* Do something */
 }));
@@ -263,7 +263,7 @@ glfwSetDropCallback(window, dropCallback = new GLFWDropCallback() {
     }
 }
 
-// Lambda expression for Java 8
+// Lambda expression (alternative)
 glfwSetDropCallback(window, dropCallback = GLFWDropCallback.create((window, count, names) -> {
     /* Do something */
 }));
@@ -312,7 +312,7 @@ int height = image.getHeight();
 int[] pixels = new int[width * height];
 image.getRGB(0, 0, width, height, pixels, 0, width);
 
-ByteBuffer buffer = BufferUtils.createByteBuffer(width * height * 4);
+ByteBuffer buffer = stack.malloc(width * height * 4);
 for (int y = 0; y < height; y++) {
     for (int x = 0; x < width; x++) {
         int pixel = pixels[y * imageWidth + x];

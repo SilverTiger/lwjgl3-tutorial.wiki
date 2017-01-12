@@ -43,12 +43,13 @@ _You can find these two function in the `GL30` class of LWJGL3, so don't use thi
 ## Vertex Buffer Objects
 
 In the old fixed function pipeline you just passed your vertices in every rendering call between `glBegin(target)` and `glEnd()`, but the modern way is to put them into a Vertex Buffer Object (VBO).  
-The VBO is used to store all your vertex data on your GPU. With LWJGL you have to create a `Buffer` to pass your vertices to the GPU. In our simple example we will take the triangle from the [[Introduction tutorial|Introduction]]. For creating the buffer we use LWJGLs `BufferUtil` to create an appropriate `FloatBuffer`.  
-_You may also want to create a `ByteBuffer` with jemalloc by calling `je_malloc(size)` but in that case you have to free the buffer yourself by calling `je_free(buffer)`._  
+The VBO is used to store all your vertex data on your GPU. With LWJGL you have to create a `Buffer` to pass your vertices to the GPU. In our simple example we will take the triangle from the [[Introduction tutorial|Introduction]]. For creating the buffer we use LWJGL's `MemoryStack` to create an appropriate `FloatBuffer`.  
+_You could also use LWJGL's `MemoryUtil` for creating a buffer, but you would use that for buffers with custom lifecycles where you have explicit memory allocation and freeing. For local buffers it is adviced to use `MemoryStack`. For more information about memory management in LWJGL3 take a look [here](https://blog.lwjgl.org/memory-management-in-lwjgl-3/)._  
 _Note that by convention the vertices are ordered counter-clockwise._
 
 ``` java
-FloatBuffer vertices = BufferUtils.createFloatBuffer(3 * 6);
+MemoryStack stack = MemoryStack.stackPush();
+FloatBuffer vertices = stack.mallocFloat(3 * 6);
 vertices.put(-0.6f).put(-0.4f).put(0f).put(1f).put(0f).put(0f);
 vertices.put(0.6f).put(-0.4f).put(0f).put(0f).put(1f).put(0f);
 vertices.put(0f).put(0.6f).put(0f).put(0f).put(0f).put(1f);
@@ -63,10 +64,27 @@ After creating the buffer you can upload it to your GPU, but before that we need
 int vbo = glGenBuffers();
 glBindBuffer(GL_ARRAY_BUFFER, vbo);
 glBufferData(GL_ARRAY_BUFFER, vertices, GL_STATIC_DRAW);
+MemoryStack.stackPop();
 ```
 
 With that call we have our VBO stored on the GPU. It should be noted, that we use a interleaved VBO, so it contains vertex and color data. We will take a look how to specify the data in a few moments.  
 _You could also use two VBOs for vertex and color data respectively._
+
+For convenience `MemoryStack` implements the `AutoClosable` interface, so you can use a try-with-resources Statement. This is recommended instead of using `stackPush()` and `stackPop()` manually:
+
+``` java
+try (MemoryStack stack = MemoryStack.stackPush()) {
+    FloatBuffer vertices = stack.mallocFloat(3 * 6);
+    vertices.put(-0.6f).put(-0.4f).put(0f).put(1f).put(0f).put(0f);
+    vertices.put(0.6f).put(-0.4f).put(0f).put(0f).put(1f).put(0f);
+    vertices.put(0f).put(0.6f).put(0f).put(0f).put(0f).put(1f);
+    vertices.flip();
+
+    int vbo = glGenBuffers();
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glBufferData(GL_ARRAY_BUFFER, vertices, GL_STATIC_DRAW);
+}
+```
 
 ## Shaders
 
@@ -256,7 +274,7 @@ Our initialization is almost done, the last thing is setting the uniform variabl
 For this tutorial we have just three matrices as uniforms, but you could also pass other types of data. If you don't already know how to do vector and matrix maths you should take a look [here](http://www.mathsisfun.com/algebra/vectors.html) and [here](http://www.mathsisfun.com/algebra/matrix-introduction.html) or in the link provided as reference.
 
 But you don't have to implement it yourself if you don't want to, because in this tutorial there are very basic vector and matrix classes provided, you can look at them [here](/SilverTiger/lwjgl3-tutorial/blob/master/src/silvertiger/tutorial/lwjgl/math).  
-_For a more complete math library you may want to take a look at the [Java OpenGL Math Library (JOML)](/JOML-CI/JOML)._
+_For a more complete math library you may want to take a look at the [Java OpenGL Math Library (JOML)](/JOML-CI/JOML) which you can also add in the LWJGL download tool._
 
 Setting a uniform is almost similar to setting a vertex attribute, you get the location first and then you set it.
 

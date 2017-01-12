@@ -76,19 +76,19 @@ Now that we have set the texture parameters we can upload the image data!
 But in OpenGL there is no method to load the pure image data, but luckily for us in LWJGL you can do it with the help of `STBImage`.
 
 With `STBImage` loading a texture is done with a few lines. The supported formats are `JPEG`, `PNG`, `TGA`, `BMP`, `PSD`, `GIF`, `HDR`, `PIC` and `PNM`.  
-Before loading the image you have to prepare some buffers for storing width, height and components of the image.
+Before loading the image you have to prepare some buffers for storing width, height and components of the image. Like in the last tutorial we are using the `MemoryStack` for that.
 
 ``` java
-IntBuffer w = BufferUtils.createIntBuffer(1);
-IntBuffer h = BufferUtils.createIntBuffer(1);
-IntBuffer comp = BufferUtils.createIntBuffer(1);
+IntBuffer w = stack.mallocInt(1);
+IntBuffer h = stack.mallocInt(1);
+IntBuffer comp = stack.mallocInt(1);
 ```
 
-If you want to have your origin at the bottom left instead of the top left you can call `stbi_set_flip_vertically_on_load(1)`, so that the image will get loaded with the origin on the bottom left.  
+If you want to have your origin at the bottom left instead of the top left you can call `stbi_set_flip_vertically_on_load(true)`, so that the image will get loaded with the origin on the bottom left.  
 After that you just have to call `stbi_load(path, w, h, comp, req_comp)` where `path` is the file path to your image. The variables `w`, `h` and `comp` are used for storing width, height and the number of components like already said. With `req_comp` you can force the number of components to use `1`, `2`, `3` or `4` components per pixel, if you set `req_comp` to `0` it will use the image's default number of components. If loading fails `stbi_load` will return `null`, but you can get the error by calling `stbi_failure_reason()`.
 
 ``` java
-stbi_set_flip_vertically_on_load(1);
+stbi_set_flip_vertically_on_load(true);
 ByteBuffer image = stbi_load(path, w, h, comp, 4);
 if (image == null) {
     throw new RuntimeException("Failed to load a texture file!"
@@ -234,7 +234,7 @@ glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
 Now you can create an `IntBuffer` which contains the indices for our VBO.
 
 ``` java
-IntBuffer elements = BufferUtils.createIntBuffer(2 * 3);
+IntBuffer elements = stack.mallocInt(2 * 3);
 elements.put(0).put(1).put(2);
 elements.put(2).put(3).put(0);
 elements.flip();
@@ -246,8 +246,8 @@ And our VBO contains four vertices which will center the texture on screen.
 
 ``` java
 long window = GLFW.glfwGetCurrentContext();
-IntBuffer widthBuffer = BufferUtils.createIntBuffer(1);
-IntBuffer heightBuffer = BufferUtils.createIntBuffer(1);
+IntBuffer widthBuffer = stack.mallocInt(1);
+IntBuffer heightBuffer = stack.mallocInt(1);
 GLFW.glfwGetFramebufferSize(window, widthBuffer, heightBuffer);
 int width = widthBuffer.get();
 int height = heightBuffer.get();
@@ -257,7 +257,7 @@ float y1 = (height - texture.getHeight()) / 2f;
 float x2 = x1 + texture.getWidth();
 float y2 = y1 + texture.getHeight();
 
-FloatBuffer vertices = BufferUtils.createFloatBuffer(4 * 7);
+FloatBuffer vertices = stack.mallocFloat(4 * 7);
 vertices.put(x1).put(y1).put(1f).put(1f).put(1f).put(0f).put(0f);
 vertices.put(x2).put(y1).put(1f).put(1f).put(1f).put(1f).put(0f);
 vertices.put(x2).put(y2).put(1f).put(1f).put(1f).put(1f).put(1f);
@@ -338,7 +338,7 @@ This gets the pixels in the ARGB format. With LWJGL3 you have to upload the data
 We also do some bit shifting, but let's take a look at the code.
 
 ``` java
-ByteBuffer buffer = BufferUtils.createByteBuffer(width * height * 4);
+ByteBuffer buffer = stack.malloc(width * height * 4);
 
 for (int y = 0; y < height; y++) {
     for (int x = 0; x < width; x++) {
