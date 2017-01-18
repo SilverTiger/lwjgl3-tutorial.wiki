@@ -2,7 +2,7 @@ This small guide is just to show you how to setup LWJGL3.
 
 ### Downloading LWJGL3
 
-Since version 3.1.0 LWJGL has a modular design for build artifacts. For convenience you can use the [LWJGL download tool](http://www.lwjgl.org/download). There you can choose if you want to download a ZIP Bundle or if you want to use a build tool. You could also browse through the artifacts at the bottom of the configurator and download each artifact manually.
+Since version 3.1.0 LWJGL has a modular design for build artifacts. For convenience you can use the [LWJGL download tool](http://www.lwjgl.org/download). There you can choose if you want to download a ZIP Bundle or if you want to use a build tool. You could also browse through the artifacts at the bottom of the configurator and download each artifact manually.  
 _This tutorial was made with the LWJGL release version 3.1.1 and the minimal OpenGL presets._
 
 After downloading LWJGL as ZIP bundle or by using your build tool you will have multiple `*.jar` files. The `lwjgl` artifact is the core module, the binding artifacts have a `lwjgl-<binding>` naming scheme. Optionally you may also have differenct classifiers like `sources` for the source code, `javadoc` for the documentation or `natives-<platform>` for the native library files.
@@ -73,7 +73,7 @@ _On Mac OS X you need to add `-XstartOnFirstThread` as JVM argument to start the
 _You may also need to add `-Djava.awt.headless=true` as JVM argument to get access to the AWT classes._
 
 _If you have added the natives to your classpath, the `SharedLibraryLoader` will extract them into a temporary folder and will set the `org.lwjgl.librarypath` accordingly._  
-_Optionally you could also extract the native files yourself. For example if you want a custom installer for your application which will extract the native files. In that case you should set the VM option `-Dorg.lwjgl.librarypath="<path to the native folder>"`. Alternatively you could also do it programmatically with `System.setProperty("org.lwjgl.librarypath", "<path to the native folder>")` or LWJGL's `Configuration.LIBRARY_PATH.set("<path to the native folder>")`._
+_Note that it is not recommended to rely on the `SharedLibraryLoader`. It is just there to have a simple setup by adding the natives to the classpath. In production you want to extract the native files yourself. For example by using a custom or platform-specific installer for your application which will extract the native files to a sub-directory of your application. In that case you need to set the VM option `-Dorg.lwjgl.librarypath="<path to the native folder>"`. Alternatively you could also do it programmatically with `System.setProperty("org.lwjgl.librarypath", "<path to the native folder>")` or LWJGL's `Configuration.LIBRARY_PATH.set("<path to the native folder>")`._
 
 ``` java
 import org.lwjgl.Version;
