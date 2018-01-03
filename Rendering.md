@@ -265,7 +265,7 @@ The `location` is self-evident, it is just the attribute location we just got.
 With `size` we tell the program how many values the data contains per vertex.  
 After that `type` specifies what data type this attribute uses, in this case it is a float.  
 If you want you could let the program normalize the values to be between `-1.0` and `1.0`, or `0.0` and `1.0` if you pass a unsigned type, but most of the time you set `normalized` just to false, for more info when you could use normalized values take a look [here](http://gamedev.stackexchange.com/a/15591/42265).  
-Now to `stride` and `offset`, it is important to know, that you need to pass in the **number of bytes**. The `stride` tells how many bytes are between consecutive generic vertex attributes, in this case every vertex has 6 floats, so the stride is 6 * floatSize = 6 * 4 = 24.  
+Now to `stride` and `offset`, it is important to know, that you need to pass in the **number of bytes**. The `stride` tells how many bytes are between consecutive generic vertex attributes, in this case every vertex has 3 floats for the 3D coordinates and another 3 floats for the RGB values, so the stride is 6 * floatSize = 6 * 4 = 24.  
 And finally the `offset` specifies the offset to the first component of the first generic vertex attribute, in our VBO the vertex position is at the start of each vertex, so the offset is just 0. Because our position has 3 floats the offset of the color attribute is 3 * floatSize = 3 * 4 = 12.
 
 ### Set uniform variables

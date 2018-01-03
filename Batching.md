@@ -90,10 +90,10 @@ public void drawTextureRegion(Texture texture, float x, float y, float regX, flo
     float s2 = (regX + regWidth) / texture.getWidth();
     float t2 = (regY + regHeight) / texture.getHeight();
 
-    /* Calculate color */
-    float r = c.getRed() / 255f;
-    float g = c.getGreen() / 255f;
-    float b = c.getBlue() / 255f;
+    /* Get colors */
+    float r = c.getRed();
+    float g = c.getGreen();
+    float b = c.getBlue();
 
     /* Put data into buffer */
     vertices.put(x1).put(y1).put(r).put(g).put(b).put(s1).put(t1);
