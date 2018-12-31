@@ -8,7 +8,7 @@ For updating the position you need a bit of physics. One of the fundamental equa
 
 ### Euler integration
 
-Now with these definition we can update position an velocity of an entity. The delta time is obvious and the velocity can get calculated by using a `speed` variable. This variable tells what distance the object is moving per second. We also need the `direction` for that movement which should be a normalized vector. Now we can calculate the velocity like in following pseudo code.
+Now with these definitions we can update position and velocity of an entity. The delta time is obvious and the velocity can get calculated by using a `speed` variable. This variable tells what distance the object is moving per second. We also need the `direction` for that movement which should be a normalized vector. Now we can calculate the velocity like in following pseudo code.
 
 ``` java
 // You shouldn't normalize a null vector
